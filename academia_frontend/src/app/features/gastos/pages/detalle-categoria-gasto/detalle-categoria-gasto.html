@@ -1,0 +1,168 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      <h1>
+        {{ categoria() }}
+      </h1>
+
+      <p>
+        Gastos de
+        <strong>
+          {{ periodo() }}
+        </strong>
+      </p>
+
+    </div>
+
+
+    <a routerLink="/gastos">
+      Volver a gastos
+    </a>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando gastos...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  @if (!cargando()) {
+
+    <div class="resumen">
+
+      <div>
+
+        <strong>
+          Cantidad
+        </strong>
+
+        <span>
+          {{ gastosCategoria().length }}
+        </span>
+
+      </div>
+
+
+      <div>
+
+        <strong>
+          Total
+        </strong>
+
+        <span>
+          S/ {{ totalCategoria() }}
+        </span>
+
+      </div>
+
+    </div>
+
+
+    @if (
+      gastosCategoria().length === 0
+    ) {
+
+      <div class="sin-resultados">
+
+        <h2>
+          No hay gastos en esta categoría
+        </h2>
+
+      </div>
+
+    } @else {
+
+      <div class="lista">
+
+        @for (
+          gasto of gastosCategoria();
+          track gasto.id
+        ) {
+
+          <div class="tarjeta">
+
+            <div class="tarjeta-encabezado">
+
+              <div>
+
+                <h2>
+                  {{ gasto.concepto }}
+                </h2>
+
+                <span class="categoria">
+                  {{ gasto.categoria }}
+                </span>
+
+              </div>
+
+
+              <strong class="monto">
+                S/ {{ gasto.monto }}
+              </strong>
+
+            </div>
+
+
+            <p>
+              <strong>Fecha:</strong>
+              {{ gasto.fecha }}
+            </p>
+
+
+            <p>
+              <strong>Método de pago:</strong>
+              {{ gasto.metodoPago || 'No registrado' }}
+            </p>
+
+
+            @if (gasto.observaciones) {
+
+              <p>
+                <strong>Observaciones:</strong>
+                {{ gasto.observaciones }}
+              </p>
+
+            }
+
+
+            <div class="acciones">
+
+              <a
+                [routerLink]="[
+                  '/gastos/editar',
+                  gasto.id
+                ]"
+              >
+                Editar
+              </a>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</div>

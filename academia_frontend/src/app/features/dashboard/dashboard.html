@@ -1,0 +1,427 @@
+<div class="dashboard">
+
+  <!-- ===================================================
+       ENCABEZADO
+  ==================================================== -->
+
+  <div class="encabezado">
+
+    <div>
+
+      <h1>
+        Academia
+      </h1>
+
+      <p>
+        Panel general de administración.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  <!-- ===================================================
+       ESTUDIANTES
+  ==================================================== -->
+
+  <section class="seccion">
+
+    <div class="titulo-seccion">
+
+      <h2>
+        Estudiantes
+      </h2>
+
+    </div>
+
+
+    <div class="grid-resumen">
+
+      <a
+        routerLink="/estudiantes"
+        class="tarjeta tarjeta-enlace"
+      >
+
+        <span class="etiqueta">
+          Estudiantes activos
+        </span>
+
+        <strong class="numero">
+          {{ estudiantesActivos() }}
+        </strong>
+
+        <span class="ver-detalle">
+          Ver estudiantes
+        </span>
+
+      </a>
+
+    </div>
+
+  </section>
+
+    <!-- ===================================================
+        BALANCE FINANCIERO
+    ==================================================== -->
+
+    <section class="seccion">
+
+      <div class="titulo-finanzas">
+
+        <div>
+
+          <h2>
+            Balance financiero
+          </h2>
+
+          <p>
+            Consulta ingresos y gastos por período.
+          </p>
+
+        </div>
+
+
+        <div class="selector-periodo">
+
+          <label for="periodoDashboard">
+            Período
+          </label>
+
+
+          <select
+            id="periodoDashboard"
+            [ngModel]="periodoSeleccionado()"
+            (ngModelChange)="cambiarPeriodo($event)"
+          >
+
+            <option value="ENERO-2026">
+              Enero 2026
+            </option>
+
+            <option value="FEBRERO-2026">
+              Febrero 2026
+            </option>
+
+            <option value="MARZO-2026">
+              Marzo 2026
+            </option>
+
+            <option value="ABRIL-2026">
+              Abril 2026
+            </option>
+
+            <option value="MAYO-2026">
+              Mayo 2026
+            </option>
+
+            <option value="JUNIO-2026">
+              Junio 2026
+            </option>
+
+            <option value="JULIO-2026">
+              Julio 2026
+            </option>
+
+            <option value="AGOSTO-2026">
+              Agosto 2026
+            </option>
+
+            <option value="SEPTIEMBRE-2026">
+              Septiembre 2026
+            </option>
+
+            <option value="OCTUBRE-2026">
+              Octubre 2026
+            </option>
+
+            <option value="NOVIEMBRE-2026">
+              Noviembre 2026
+            </option>
+
+            <option value="DICIEMBRE-2026">
+              Diciembre 2026
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      @if (cargandoFinanzas()) {
+
+        <div class="cargando">
+          Cargando balance de
+          {{ periodoSeleccionado() }}...
+        </div>
+
+      } @else {
+
+        <div class="grid-finanzas">
+
+
+          <!-- COBRADO -->
+
+          <a
+            [routerLink]="[
+              '/mensualidades/pagadas',
+              periodoSeleccionado()
+            ]"
+            class="tarjeta tarjeta-enlace"
+          >
+
+            <span class="etiqueta">
+              Cobrado
+            </span>
+
+
+            @if (
+              balanceMensual();
+              as balance
+            ) {
+
+              <strong class="numero-financiero">
+                S/ {{ balance.cobrado }}
+              </strong>
+
+
+              <span>
+                {{ balance.pagadas }}
+                mensualidades pagadas
+              </span>
+
+            }
+
+
+            <span class="ver-detalle">
+              Ver cobrados
+            </span>
+
+          </a>
+
+
+          <!-- GASTOS -->
+
+          <a
+            routerLink="/gastos"
+            class="tarjeta tarjeta-enlace"
+          >
+
+            <span class="etiqueta">
+              Gastos
+            </span>
+
+
+            @if (
+              resumenGastos();
+              as gastos
+            ) {
+
+              <strong class="numero-financiero">
+                S/ {{ gastos.totalGastos }}
+              </strong>
+
+
+              <span>
+                {{ gastos.cantidadGastos }}
+                gastos registrados
+              </span>
+
+            }
+
+
+            <span class="ver-detalle">
+              Ver gastos
+            </span>
+
+          </a>
+
+
+          <!-- BALANCE -->
+
+          <div class="tarjeta">
+
+            <span class="etiqueta">
+              Balance
+            </span>
+
+
+            <strong
+              class="numero-financiero"
+              [class.balance-negativo]="
+                balanceFinanciero() < 0
+              "
+            >
+              S/ {{ balanceFinanciero() }}
+            </strong>
+
+
+            <span>
+              Cobrado - gastos
+            </span>
+
+          </div>
+
+
+          <!-- POR COBRAR -->
+
+          <a
+            routerLink="/pagos"
+            class="tarjeta tarjeta-enlace"
+          >
+
+            <span class="etiqueta">
+              Por cobrar
+            </span>
+
+
+            @if (
+              balanceMensual();
+              as balance
+            ) {
+
+              <strong class="numero-financiero">
+                S/ {{ balance.porCobrar }}
+              </strong>
+
+
+              <span>
+                Pendiente + vencido
+              </span>
+
+            }
+
+
+            <span class="ver-detalle">
+              Ver pagos
+            </span>
+
+          </a>
+
+        </div>
+
+      }
+
+    </section>
+
+
+  <!-- ===================================================
+       COBRANZA
+  ==================================================== -->
+
+  <section class="seccion">
+
+    <div class="titulo-seccion">
+
+      <h2>
+        Cobranza
+      </h2>
+
+
+      <a
+        routerLink="/recordatorios"
+        class="enlace-seccion"
+      >
+        Ver recordatorios
+      </a>
+
+    </div>
+
+
+    @if (recordatorios(); as datos) {
+
+      <div class="grid-resumen">
+
+        <!-- VENCEN HOY -->
+
+        <a
+          routerLink="/recordatorios"
+          class="tarjeta tarjeta-enlace"
+        >
+
+          <span class="etiqueta">
+            Vencen hoy
+          </span>
+
+          <strong class="numero">
+            {{ datos.cantidadVencenHoy }}
+          </strong>
+
+          <span class="monto">
+            S/ {{ datos.totalVencenHoy }}
+          </span>
+
+        </a>
+
+
+        <!-- PRÓXIMOS -->
+
+        <a
+          routerLink="/recordatorios"
+          class="tarjeta tarjeta-enlace"
+        >
+
+          <span class="etiqueta">
+            Próximos a vencer
+          </span>
+
+          <strong class="numero">
+            {{ datos.cantidadProximas }}
+          </strong>
+
+          <span class="monto">
+            S/ {{ datos.totalProximas }}
+          </span>
+
+          <small>
+            Próximos
+            {{ datos.diasAnticipacion }}
+            días
+          </small>
+
+        </a>
+
+
+        <!-- VENCIDOS -->
+
+        <a
+          routerLink="/pagos/vencidos"
+          class="tarjeta tarjeta-enlace"
+        >
+
+          <span class="etiqueta">
+            Vencidos
+          </span>
+
+          <strong class="numero">
+            {{ datos.cantidadVencidas }}
+          </strong>
+
+          <span class="monto">
+            S/ {{ datos.totalVencidas }}
+          </span>
+
+          <span class="ver-detalle">
+            Ver vencidos
+          </span>
+
+        </a>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

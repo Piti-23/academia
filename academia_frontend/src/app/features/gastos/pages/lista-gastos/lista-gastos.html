@@ -1,0 +1,433 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      <h1>
+        Gastos
+      </h1>
+
+      <p>
+        Control de egresos de la academia.
+      </p>
+
+    </div>
+
+
+    <a
+      routerLink="/gastos/nuevo"
+      class="boton-nuevo"
+    >
+      Nuevo gasto
+    </a>
+
+  </div>
+
+
+  <!-- =====================================================
+       SELECTOR DE PERÍODO
+  ====================================================== -->
+
+  <div class="controles">
+
+    <div class="campo">
+
+      <label for="periodo">
+        Período
+      </label>
+
+
+      <select
+        id="periodo"
+        [ngModel]="periodoSeleccionado()"
+        (ngModelChange)="cambiarPeriodo($event)"
+      >
+
+        <option value="ENERO-2026">
+          Enero 2026
+        </option>
+
+        <option value="FEBRERO-2026">
+          Febrero 2026
+        </option>
+
+        <option value="MARZO-2026">
+          Marzo 2026
+        </option>
+
+        <option value="ABRIL-2026">
+          Abril 2026
+        </option>
+
+        <option value="MAYO-2026">
+          Mayo 2026
+        </option>
+
+        <option value="JUNIO-2026">
+          Junio 2026
+        </option>
+
+        <option value="JULIO-2026">
+          Julio 2026
+        </option>
+
+        <option value="AGOSTO-2026">
+          Agosto 2026
+        </option>
+
+        <option value="SEPTIEMBRE-2026">
+          Septiembre 2026
+        </option>
+
+        <option value="OCTUBRE-2026">
+          Octubre 2026
+        </option>
+
+        <option value="NOVIEMBRE-2026">
+          Noviembre 2026
+        </option>
+
+        <option value="DICIEMBRE-2026">
+          Diciembre 2026
+        </option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       ERROR
+  ====================================================== -->
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  <!-- =====================================================
+       RESUMEN GENERAL
+  ====================================================== -->
+
+  @if (resumen(); as resumenActual) {
+
+    <div class="resumen">
+
+      <div class="resumen-tarjeta">
+
+        <strong>
+          Cantidad de gastos
+        </strong>
+
+        <span>
+          {{ resumenActual.cantidadGastos }}
+        </span>
+
+      </div>
+
+
+      <div class="resumen-tarjeta">
+
+        <strong>
+          Total gastado
+        </strong>
+
+        <span>
+          S/ {{ resumenActual.totalGastos }}
+        </span>
+
+      </div>
+
+    </div>
+
+  }
+
+
+  <!-- =====================================================
+       DESGLOSE POR CATEGORÍA
+  ====================================================== -->
+
+  @if (categorias().length > 0) {
+
+    <section class="desglose">
+
+      <div class="desglose-encabezado">
+
+        <div>
+
+          <h2>
+            Gastos por categoría
+          </h2>
+
+          <p>
+            Distribución de gastos de
+            {{ periodoSeleccionado() }}.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="categorias-grid">
+
+        @for (
+          item of categorias();
+          track item.categoria
+        ) {
+
+          <div class="categoria-tarjeta">
+
+            <div class="categoria-encabezado">
+
+              <strong>
+                {{ item.categoria }}
+              </strong>
+
+            </div>
+
+
+            <div class="categoria-total">
+
+              S/ {{ item.total }}
+
+            </div>
+
+
+            <div class="categoria-cantidad">
+
+              {{ item.cantidad }}
+
+              @if (item.cantidad === 1) {
+
+                gasto
+
+              } @else {
+
+                gastos
+
+              }
+
+            </div>
+
+
+            <a
+              [routerLink]="[
+                '/gastos/categoria',
+                item.categoria,
+                periodoSeleccionado()
+              ]"
+            >
+              Ver detalle
+            </a>
+
+          </div>
+
+        }
+
+      </div>
+
+    </section>
+
+  }
+
+
+  <!-- =====================================================
+       CARGANDO
+  ====================================================== -->
+
+  @if (cargando()) {
+
+    <p>
+      Cargando gastos...
+    </p>
+
+  }
+
+
+  <!-- =====================================================
+       SIN RESULTADOS
+  ====================================================== -->
+
+  @if (
+    !cargando() &&
+    gastos().length === 0
+  ) {
+
+    <div class="sin-resultados">
+
+      <h2>
+        No hay gastos registrados
+      </h2>
+
+      <p>
+        No existen gastos para
+        {{ periodoSeleccionado() }}.
+      </p>
+
+
+      <a routerLink="/gastos/nuevo">
+        Registrar primer gasto
+      </a>
+
+    </div>
+
+  }
+
+
+  <!-- =====================================================
+       LISTADO DE GASTOS
+  ====================================================== -->
+
+  @if (
+    !cargando() &&
+    gastos().length > 0
+  ) {
+
+    <section class="seccion-listado">
+
+      <div class="listado-encabezado">
+
+        <div>
+
+          <h2>
+            Detalle de gastos
+          </h2>
+
+          <p>
+            Gastos registrados en
+            {{ periodoSeleccionado() }}.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="lista">
+
+        @for (
+          gasto of gastos();
+          track gasto.id
+        ) {
+
+          <div class="tarjeta">
+
+            <div class="tarjeta-encabezado">
+
+              <div>
+
+                <h3>
+                  {{ gasto.concepto }}
+                </h3>
+
+
+                <span class="categoria">
+                  {{ gasto.categoria }}
+                </span>
+
+              </div>
+
+
+              <strong class="monto">
+                S/ {{ gasto.monto }}
+              </strong>
+
+            </div>
+
+
+            <div class="datos">
+
+              <p>
+
+                <strong>
+                  Fecha:
+                </strong>
+
+                {{ gasto.fecha }}
+
+              </p>
+
+
+              <p>
+
+                <strong>
+                  Método de pago:
+                </strong>
+
+                {{ gasto.metodoPago || 'No registrado' }}
+
+              </p>
+
+
+              @if (gasto.observaciones) {
+
+                <p>
+
+                  <strong>
+                    Observaciones:
+                  </strong>
+
+                  {{ gasto.observaciones }}
+
+                </p>
+
+              }
+
+            </div>
+
+
+            <div class="acciones">
+
+              <a
+                [routerLink]="[
+                  '/gastos/editar',
+                  gasto.id
+                ]"
+              >
+                Editar
+              </a>
+
+
+              <button
+                type="button"
+                (click)="eliminar(gasto)"
+                [disabled]="
+                  eliminandoId() === gasto.id
+                "
+              >
+
+                @if (
+                  eliminandoId() === gasto.id
+                ) {
+
+                  Eliminando...
+
+                } @else {
+
+                  Eliminar
+
+                }
+
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    </section>
+
+  }
+
+</div>

@@ -1,0 +1,176 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      <h1>
+        Pagos vencidos
+      </h1>
+
+      <p>
+        Deudas vencidas de todos los períodos.
+      </p>
+
+    </div>
+
+
+    <a routerLink="/pagos">
+      Volver a pagos
+    </a>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando deudas vencidas...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  @if (!cargando()) {
+
+    <div class="resumen">
+
+      <div>
+
+        <strong>
+          Cantidad vencida
+        </strong>
+
+        <span>
+          {{ vencidos().length }}
+        </span>
+
+      </div>
+
+
+      <div>
+
+        <strong>
+          Total vencido
+        </strong>
+
+        <span>
+          S/ {{ totalVencido() }}
+        </span>
+
+      </div>
+
+    </div>
+
+
+    @if (vencidos().length === 0) {
+
+      <div class="sin-resultados">
+
+        <h2>
+          No hay deudas vencidas
+        </h2>
+
+      </div>
+
+    } @else {
+
+      <div class="lista">
+
+        @for (
+          mensualidad of vencidos();
+          track mensualidad.id
+        ) {
+
+          <div class="tarjeta">
+
+            <div class="tarjeta-encabezado">
+
+              <div>
+
+                <h2>
+                  {{ mensualidad.estudiante.nombres }}
+                  {{ mensualidad.estudiante.apellidos }}
+                </h2>
+
+                <span class="estado">
+                  VENCIDO
+                </span>
+
+              </div>
+
+
+              <strong class="monto">
+                S/ {{ mensualidad.monto }}
+              </strong>
+
+            </div>
+
+
+            <p>
+              <strong>Período:</strong>
+              {{ mensualidad.periodo }}
+            </p>
+
+
+            <p>
+              <strong>Venció:</strong>
+              {{ mensualidad.fechaVencimiento }}
+            </p>
+
+
+            @if (mensualidad.estudiante.apoderado) {
+
+              <p>
+                <strong>Apoderado:</strong>
+
+                {{ mensualidad.estudiante.apoderado.nombres }}
+                {{ mensualidad.estudiante.apoderado.apellidos }}
+              </p>
+
+            }
+
+
+            <div class="acciones">
+
+              <a
+                [routerLink]="[
+                  '/mensualidades/estudiante',
+                  mensualidad.estudiante.id
+                ]"
+              >
+                Ver historial
+              </a>
+
+
+              <a
+                [routerLink]="[
+                  '/mensualidades/registrar-pago',
+                  mensualidad.id
+                ]"
+              >
+                Registrar pago
+              </a>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</div>

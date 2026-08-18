@@ -1,0 +1,115 @@
+.pagina {
+  padding: 30px;
+}
+
+.encabezado {
+  margin-bottom: 30px;
+}
+
+.encabezado h1 {
+  margin: 0 0 8px;
+}
+
+.encabezado p {
+  margin: 0;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(220px, 1fr)
+    );
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.tarjeta-resumen {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tarjeta-resumen h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.tarjeta-resumen strong {
+  font-size: 32px;
+}
+
+.tarjeta-resumen span {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.seccion {
+  margin-bottom: 40px;
+}
+
+.seccion > h2 {
+  margin-bottom: 18px;
+}
+
+.lista {
+  display: grid;
+  gap: 18px;
+}
+
+.tarjeta {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.tarjeta h3 {
+  margin-top: 0;
+}
+
+.tarjeta p {
+  margin: 10px 0;
+}
+
+.vencida {
+  border-width: 2px;
+}
+
+.acciones {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.acciones a {
+  text-decoration: none;
+}
+
+.error {
+  color: #b00020;
+}
+
+@media (max-width: 700px) {
+
+  .pagina {
+    padding: 20px;
+  }
+
+  .acciones {
+    flex-direction: column;
+  }
+
+}
+
+.aviso-proximo {
+  font-weight: 600;
+}
+
+.aviso-vencido {
+  font-weight: 700;
+}

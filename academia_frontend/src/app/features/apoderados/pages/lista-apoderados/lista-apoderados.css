@@ -1,0 +1,54 @@
+.pagina {
+  padding: 30px;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.boton-nuevo {
+  padding: 10px 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.lista {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(280px, 1fr)
+    );
+  gap: 20px;
+}
+
+.apoderado {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.apoderado h2 {
+  margin-top: 0;
+}
+
+.acciones {
+  margin-top: 18px;
+}
+
+.acciones a {
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.error {
+  color: #b00020;
+}

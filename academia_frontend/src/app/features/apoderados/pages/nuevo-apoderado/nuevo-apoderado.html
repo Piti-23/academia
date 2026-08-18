@@ -1,0 +1,167 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+      <h1>Nuevo apoderado</h1>
+
+      <p>
+        Registra los datos del padre,
+        madre o responsable del estudiante.
+      </p>
+    </div>
+
+    <a routerLink="/apoderados">
+      Volver
+    </a>
+
+  </div>
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  <form
+    [formGroup]="formulario"
+    (ngSubmit)="guardar()"
+  >
+
+    <div class="campo">
+
+      <label for="nombres">
+        Nombres *
+      </label>
+
+      <input
+        id="nombres"
+        type="text"
+        formControlName="nombres"
+      >
+
+      @if (
+        formulario.controls.nombres.touched &&
+        formulario.controls.nombres.invalid
+      ) {
+
+        <small>
+          Ingresa los nombres del apoderado.
+        </small>
+
+      }
+
+    </div>
+
+
+    <div class="campo">
+
+      <label for="apellidos">
+        Apellidos *
+      </label>
+
+      <input
+        id="apellidos"
+        type="text"
+        formControlName="apellidos"
+      >
+
+      @if (
+        formulario.controls.apellidos.touched &&
+        formulario.controls.apellidos.invalid
+      ) {
+
+        <small>
+          Ingresa los apellidos del apoderado.
+        </small>
+
+      }
+
+    </div>
+
+
+    <div class="campo">
+
+      <label for="dni">
+        DNI
+      </label>
+
+      <input
+        id="dni"
+        type="text"
+        maxlength="20"
+        formControlName="dni"
+      >
+
+    </div>
+
+
+    <div class="campo">
+
+      <label for="telefono">
+        Teléfono
+      </label>
+
+      <input
+        id="telefono"
+        type="text"
+        formControlName="telefono"
+      >
+
+    </div>
+
+
+    <div class="campo">
+
+      <label for="correo">
+        Correo
+      </label>
+
+      <input
+        id="correo"
+        type="email"
+        formControlName="correo"
+      >
+
+      @if (
+        formulario.controls.correo.touched &&
+        formulario.controls.correo.invalid
+      ) {
+
+        <small>
+          Ingresa un correo válido.
+        </small>
+
+      }
+
+    </div>
+
+
+    <div class="acciones">
+
+      <a routerLink="/apoderados">
+        Cancelar
+      </a>
+
+      <button
+        type="submit"
+        [disabled]="guardando()"
+      >
+
+        @if (guardando()) {
+          Guardando...
+        } @else {
+          Guardar apoderado
+        }
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

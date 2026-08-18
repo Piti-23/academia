@@ -1,0 +1,183 @@
+<div class="encabezado">
+
+  <div>
+    <h1>Estudiantes</h1>
+
+    <p>
+      Total de estudiantes:
+      <strong>{{ estudiantes().length }}</strong>
+    </p>
+  </div>
+
+  <a
+    routerLink="/estudiantes/nuevo"
+    class="boton-nuevo"
+  >
+    Nuevo estudiante
+  </a>
+
+</div>
+
+
+@if (cargando()) {
+
+  <p>Cargando estudiantes...</p>
+
+}
+
+
+@if (error()) {
+
+  <p>{{ error() }}</p>
+
+}
+
+
+@if (!cargando() && estudiantes().length === 0) {
+
+  <p>No hay estudiantes registrados.</p>
+
+}
+
+
+@if (!cargando() && estudiantes().length > 0) {
+
+  @for (
+    estudiante of estudiantes();
+    track estudiante.id
+  ) {
+
+    <div class="estudiante">
+
+      <h2>
+        {{ estudiante.nombres }}
+        {{ estudiante.apellidos }}
+      </h2>
+
+      <p>
+        <strong>DNI:</strong>
+        {{ estudiante.dni || 'No registrado' }}
+      </p>
+
+      <p>
+        <strong>Fecha de nacimiento:</strong>
+        {{ estudiante.fechaNacimiento }}
+      </p>
+
+      <p>
+        <strong>Edad:</strong>
+        {{ calcularEdad(estudiante.fechaNacimiento) }} años
+      </p>
+
+        <p>
+        <strong>Categoría:</strong>
+
+        @if (estudiante.categoria) {
+            {{ estudiante.categoria.nombre }}
+        } @else {
+            Sin categoría
+        }
+        </p>
+
+      <p>
+        <strong>Monto mensual:</strong>
+
+        @if (estudiante.montoMensual != null) {
+
+          S/ {{ estudiante.montoMensual }}
+
+        } @else {
+
+          No configurado
+
+        }
+      </p>
+
+
+      <p>
+        <strong>Día de pago:</strong>
+
+        @if (estudiante.diaPago != null) {
+
+          Día {{ estudiante.diaPago }}
+
+        } @else {
+
+          No configurado
+
+        }
+      </p>
+
+      <p>
+        <strong>Sexo:</strong>
+        {{ estudiante.sexo }}
+      </p>
+
+      <p>
+        <strong>Fecha de ingreso:</strong>
+        {{ estudiante.fechaIngreso }}
+      </p>
+
+      <p>
+
+        <strong>Estado:</strong>
+
+        @if (estudiante.estado) {
+
+          <span class="estado activo">
+            Activo
+          </span>
+
+        } @else {
+
+          <span class="estado inactivo">
+            Inactivo
+          </span>
+
+        }
+
+      </p>
+
+
+      <div class="acciones-estudiante">
+
+        <a
+          [routerLink]="[
+            '/estudiantes/editar',
+            estudiante.id
+          ]"
+          class="boton-editar"
+        >
+          Editar
+        </a>
+
+
+        <button
+          type="button"
+          (click)="cambiarEstado(estudiante)"
+          [disabled]="procesandoId() === estudiante.id"
+        >
+
+          @if (procesandoId() === estudiante.id) {
+
+            Procesando...
+
+          } @else if (estudiante.estado) {
+
+            Desactivar
+
+          } @else {
+
+            Activar
+
+          }
+
+        </button>
+
+      </div>
+
+    </div>
+
+  }
+
+}

@@ -1,0 +1,40 @@
+.pagina {
+  padding: 30px;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.resumen {
+  margin-bottom: 25px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.lista-alumnos {
+  display: grid;
+  gap: 15px;
+}
+
+.alumno {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.alumno h2 {
+  margin-top: 0;
+}
+
+.error {
+  color: #b00020;
+}

@@ -1,0 +1,169 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+      <h1>Categorías</h1>
+
+      <p>
+        Total de categorías:
+        <strong>
+          {{ categorias().length }}
+        </strong>
+      </p>
+    </div>
+
+    <a
+      routerLink="/categorias/nueva"
+      class="boton-nuevo"
+    >
+      Nueva categoría
+    </a>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando categorías...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <p class="error">
+      {{ error() }}
+    </p>
+
+  }
+
+
+  @if (
+    !cargando() &&
+    categorias().length === 0
+  ) {
+
+    <p>
+      No hay categorías registradas.
+    </p>
+
+  }
+
+
+  @if (
+    !cargando() &&
+    categorias().length > 0
+  ) {
+
+    <div class="lista">
+
+      @for (
+        categoria of categorias();
+        track categoria.id
+      ) {
+
+        <div class="categoria">
+
+          <h2>
+            {{ categoria.nombre }}
+          </h2>
+
+
+          <p>
+            <strong>Edad mínima:</strong>
+            {{ categoria.edadMinima }} años
+          </p>
+
+
+          <p>
+            <strong>Edad máxima:</strong>
+            {{ categoria.edadMaxima }} años
+          </p>
+
+
+          <p>
+            <strong>Estado:</strong>
+
+            @if (categoria.estado) {
+
+              <span class="activo">
+                Activa
+              </span>
+
+            } @else {
+
+              <span class="inactivo">
+                Inactiva
+              </span>
+
+            }
+
+          </p>
+
+
+          <p>
+            <strong>Alumnos:</strong>
+            {{ cantidadAlumnos(categoria.id) }}
+          </p>
+
+
+          <div class="acciones">
+
+            <a
+              [routerLink]="[
+                '/categorias',
+                categoria.id
+              ]"
+            >
+              Ver detalle
+            </a>
+
+
+            <a
+              [routerLink]="[
+                '/categorias/editar',
+                categoria.id
+              ]"
+            >
+              Editar
+            </a>
+
+
+            <button
+              type="button"
+              (click)="cambiarEstado(categoria)"
+              [disabled]="procesandoId() === categoria.id"
+            >
+
+              @if (
+                procesandoId() === categoria.id
+              ) {
+
+                Procesando...
+
+              } @else if (categoria.estado) {
+
+                Desactivar
+
+              } @else {
+
+                Activar
+
+              }
+
+            </button>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>

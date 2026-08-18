@@ -1,0 +1,136 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      @if (categoria()) {
+
+        <h1>
+          {{ categoria()!.nombre }}
+        </h1>
+
+        <p>
+          Edad:
+          {{ categoria()!.edadMinima }}
+          -
+          {{ categoria()!.edadMaxima }}
+          años
+        </p>
+
+      }
+
+    </div>
+
+    <a routerLink="/categorias">
+      Volver a categorías
+    </a>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando información...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <p class="error">
+      {{ error() }}
+    </p>
+
+  }
+
+
+  @if (!cargando() && categoria()) {
+
+    <div class="resumen">
+
+      <strong>
+        Total de alumnos:
+      </strong>
+
+      {{ alumnosCategoria().length }}
+
+    </div>
+
+
+    @if (alumnosCategoria().length === 0) {
+
+      <p>
+        No hay alumnos asignados
+        a esta categoría.
+      </p>
+
+    } @else {
+
+      <div class="lista-alumnos">
+
+        @for (
+          estudiante of alumnosCategoria();
+          track estudiante.id
+        ) {
+
+          <div class="alumno">
+
+            <div>
+
+              <h2>
+                {{ estudiante.nombres }}
+                {{ estudiante.apellidos }}
+              </h2>
+
+              <p>
+                DNI:
+                {{ estudiante.dni || 'No registrado' }}
+              </p>
+
+              <p>
+                Edad:
+                {{ calcularEdad(
+                    estudiante.fechaNacimiento
+                ) }}
+                años
+              </p>
+
+              <p>
+                Sexo:
+                {{ estudiante.sexo }}
+              </p>
+
+              <p>
+                Estado:
+                {{ estudiante.estado
+                    ? 'Activo'
+                    : 'Inactivo'
+                }}
+              </p>
+
+            </div>
+
+
+            <a
+              [routerLink]="[
+                '/estudiantes/editar',
+                estudiante.id
+              ]"
+            >
+              Editar alumno
+            </a>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</div>

@@ -1,0 +1,131 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+      <h1>Nueva categoría</h1>
+
+      <p>
+        Registra una nueva categoría por rango de edad.
+      </p>
+    </div>
+
+    <a routerLink="/categorias">
+      Volver
+    </a>
+
+  </div>
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  <form
+    [formGroup]="formulario"
+    (ngSubmit)="guardar()"
+  >
+
+    <div class="campo">
+
+      <label for="nombre">
+        Nombre *
+      </label>
+
+      <input
+        id="nombre"
+        type="text"
+        formControlName="nombre"
+        placeholder="Ejemplo: Sub-18"
+      >
+
+      @if (
+        formulario.controls.nombre.touched &&
+        formulario.controls.nombre.invalid
+      ) {
+
+        <small>
+          Ingresa el nombre de la categoría.
+        </small>
+
+      }
+
+    </div>
+
+
+    <div class="campo">
+
+      <label for="edadMinima">
+        Edad mínima *
+      </label>
+
+      <input
+        id="edadMinima"
+        type="number"
+        min="0"
+        formControlName="edadMinima"
+      >
+
+    </div>
+
+
+    <div class="campo">
+
+      <label for="edadMaxima">
+        Edad máxima *
+      </label>
+
+      <input
+        id="edadMaxima"
+        type="number"
+        min="0"
+        formControlName="edadMaxima"
+      >
+
+    </div>
+
+
+    <div class="campo checkbox">
+
+      <input
+        id="estado"
+        type="checkbox"
+        formControlName="estado"
+      >
+
+      <label for="estado">
+        Categoría activa
+      </label>
+
+    </div>
+
+
+    <div class="acciones">
+
+      <a routerLink="/categorias">
+        Cancelar
+      </a>
+
+      <button
+        type="submit"
+        [disabled]="guardando()"
+      >
+
+        @if (guardando()) {
+          Guardando...
+        } @else {
+          Guardar categoría
+        }
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

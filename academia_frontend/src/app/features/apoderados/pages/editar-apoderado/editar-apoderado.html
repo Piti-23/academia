@@ -1,0 +1,142 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+      <h1>Editar apoderado</h1>
+
+      <p>
+        Modifica los datos del apoderado.
+      </p>
+    </div>
+
+    <a routerLink="/apoderados">
+      Volver
+    </a>
+
+  </div>
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando apoderado...
+    </p>
+
+  } @else {
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="guardar()"
+    >
+
+      <div class="campo">
+
+        <label for="nombres">
+          Nombres *
+        </label>
+
+        <input
+          id="nombres"
+          type="text"
+          formControlName="nombres"
+        >
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="apellidos">
+          Apellidos *
+        </label>
+
+        <input
+          id="apellidos"
+          type="text"
+          formControlName="apellidos"
+        >
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="dni">
+          DNI
+        </label>
+
+        <input
+          id="dni"
+          type="text"
+          formControlName="dni"
+        >
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="telefono">
+          Teléfono
+        </label>
+
+        <input
+          id="telefono"
+          type="text"
+          formControlName="telefono"
+        >
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="correo">
+          Correo
+        </label>
+
+        <input
+          id="correo"
+          type="email"
+          formControlName="correo"
+        >
+
+      </div>
+
+
+      <div class="acciones">
+
+        <a routerLink="/apoderados">
+          Cancelar
+        </a>
+
+        <button
+          type="submit"
+          [disabled]="guardando()"
+        >
+
+          @if (guardando()) {
+            Guardando...
+          } @else {
+            Guardar cambios
+          }
+
+        </button>
+
+      </div>
+
+    </form>
+
+  }
+
+</div>

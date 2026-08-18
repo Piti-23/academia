@@ -1,0 +1,240 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+      <h1>Mensualidades</h1>
+
+      <p>
+        Balance mensual de la academia.
+      </p>
+    </div>
+
+  </div>
+
+
+  <div class="controles">
+
+    <div class="campo">
+
+      <label for="periodo">
+        Período
+      </label>
+
+      <select
+        id="periodo"
+        [ngModel]="periodoSeleccionado()"
+        (ngModelChange)="cambiarPeriodo($event)"
+      >
+
+        <option value="ENERO-2026">
+          Enero 2026
+        </option>
+
+        <option value="FEBRERO-2026">
+          Febrero 2026
+        </option>
+
+        <option value="MARZO-2026">
+          Marzo 2026
+        </option>
+
+        <option value="ABRIL-2026">
+          Abril 2026
+        </option>
+
+        <option value="MAYO-2026">
+          Mayo 2026
+        </option>
+
+        <option value="JUNIO-2026">
+          Junio 2026
+        </option>
+
+        <option value="JULIO-2026">
+          Julio 2026
+        </option>
+
+        <option value="AGOSTO-2026">
+          Agosto 2026
+        </option>
+
+        <option value="SEPTIEMBRE-2026">
+          Septiembre 2026
+        </option>
+
+        <option value="OCTUBRE-2026">
+          Octubre 2026
+        </option>
+
+        <option value="NOVIEMBRE-2026">
+          Noviembre 2026
+        </option>
+
+        <option value="DICIEMBRE-2026">
+          Diciembre 2026
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <button
+      type="button"
+      (click)="generarMensualidades()"
+      [disabled]="generando()"
+    >
+
+      @if (generando()) {
+        Generando...
+      } @else {
+        Generar mensualidades
+      }
+
+    </button>
+
+  </div>
+
+
+  @if (mensaje()) {
+
+    <div class="mensaje">
+      {{ mensaje() }}
+    </div>
+
+  }
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando balance...
+    </p>
+
+  }
+
+
+  @if (!cargando() && balance(); as balanceActual) {
+
+    <div class="resumen">
+
+      <div class="tarjeta">
+
+        <h2>Esperado</h2>
+
+        <div class="cantidad">
+          S/ {{ balanceActual.esperado }}
+        </div>
+
+        <p>
+          {{ balanceActual.cantidadMensualidades }}
+          mensualidades
+        </p>
+
+      </div>
+
+
+      <div class="tarjeta">
+
+        <h2>Cobrado</h2>
+
+        <div class="cantidad">
+          S/ {{ balanceActual.cobrado }}
+        </div>
+
+        <p>
+          {{ balanceActual.pagadas }}
+          pagadas
+        </p>
+
+        <a
+          [routerLink]="[
+            '/mensualidades/pagadas',
+            periodoSeleccionado()
+          ]"
+        >
+          Ver detalle
+        </a>
+
+      </div>
+
+
+      <div class="tarjeta">
+
+        <h2>Pendiente</h2>
+
+        <div class="cantidad">
+          S/ {{ balanceActual.pendiente }}
+        </div>
+
+        <p>
+          {{ balanceActual.pendientes }}
+          pendientes
+        </p>
+
+        <a
+          [routerLink]="[
+            '/mensualidades/pendientes',
+            periodoSeleccionado()
+          ]"
+        >
+          Ver detalle
+        </a>
+
+      </div>
+
+
+      <div class="tarjeta">
+
+        <h2>Vencido</h2>
+
+        <div class="cantidad">
+          S/ {{ balanceActual.vencido }}
+        </div>
+
+        <p>
+          {{ balanceActual.vencidas }}
+          vencidas
+        </p>
+
+        <a
+          [routerLink]="[
+            '/mensualidades/vencidas',
+            periodoSeleccionado()
+          ]"
+        >
+          Ver detalle
+        </a>
+
+      </div>
+
+
+      <div class="tarjeta">
+
+        <h2>Por cobrar</h2>
+
+        <div class="cantidad">
+          S/ {{ balanceActual.porCobrar }}
+        </div>
+
+        <p>
+          Pendiente + vencido
+        </p>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

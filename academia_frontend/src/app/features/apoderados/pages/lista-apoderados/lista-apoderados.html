@@ -1,0 +1,123 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      <h1>Apoderados</h1>
+
+      <p>
+        Total de apoderados:
+        <strong>
+          {{ apoderados().length }}
+        </strong>
+      </p>
+
+    </div>
+
+    <a
+      routerLink="/apoderados/nuevo"
+      class="boton-nuevo"
+    >
+      Nuevo apoderado
+    </a>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando apoderados...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <p class="error">
+      {{ error() }}
+    </p>
+
+  }
+
+
+  @if (
+    !cargando() &&
+    apoderados().length === 0
+  ) {
+
+    <p>
+      No hay apoderados registrados.
+    </p>
+
+  }
+
+
+  @if (
+    !cargando() &&
+    apoderados().length > 0
+  ) {
+
+    <div class="lista">
+
+      @for (
+        apoderado of apoderados();
+        track apoderado.id
+      ) {
+
+        <div class="apoderado">
+
+          <h2>
+            {{ apoderado.nombres }}
+            {{ apoderado.apellidos }}
+          </h2>
+
+          <p>
+            <strong>DNI:</strong>
+            {{ apoderado.dni || 'No registrado' }}
+          </p>
+
+          <p>
+            <strong>Teléfono:</strong>
+            {{ apoderado.telefono || 'No registrado' }}
+          </p>
+
+          <p>
+            <strong>Correo:</strong>
+            {{ apoderado.correo || 'No registrado' }}
+          </p>
+
+
+          <div class="acciones">
+
+            <a
+                [routerLink]="[
+                    '/apoderados',
+                    apoderado.id
+                ]"
+                >
+                Ver detalle
+            </a>
+
+            <a
+              [routerLink]="[
+                '/apoderados/editar',
+                apoderado.id
+              ]"
+            >
+              Editar
+            </a>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>

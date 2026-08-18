@@ -1,0 +1,363 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      <h1>Editar estudiante</h1>
+
+      <p>
+        Modifica los datos del estudiante.
+      </p>
+
+    </div>
+
+    <a routerLink="/estudiantes">
+      Volver
+    </a>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando estudiante...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  @if (!cargando()) {
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="guardar()"
+    >
+
+      <div class="campo">
+
+        <label for="nombres">
+          Nombres *
+        </label>
+
+        <input
+          id="nombres"
+          type="text"
+          formControlName="nombres"
+        >
+
+        @if (
+          formulario.controls.nombres.touched &&
+          formulario.controls.nombres.invalid
+        ) {
+
+          <small>
+            Ingresa los nombres.
+          </small>
+
+        }
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="apellidos">
+          Apellidos *
+        </label>
+
+        <input
+          id="apellidos"
+          type="text"
+          formControlName="apellidos"
+        >
+
+        @if (
+          formulario.controls.apellidos.touched &&
+          formulario.controls.apellidos.invalid
+        ) {
+
+          <small>
+            Ingresa los apellidos.
+          </small>
+
+        }
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="dni">
+          DNI
+        </label>
+
+        <input
+          id="dni"
+          type="text"
+          formControlName="dni"
+          maxlength="20"
+        >
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="fechaNacimiento">
+          Fecha de nacimiento *
+        </label>
+
+        <input
+          id="fechaNacimiento"
+          type="date"
+          formControlName="fechaNacimiento"
+          (change)="cambiarFechaNacimiento()"
+        >
+
+      </div>
+
+
+      @if (edad() !== null) {
+
+        <div class="edad">
+
+          Edad:
+
+          <strong>
+            {{ edad() }} años
+          </strong>
+
+        </div>
+
+      }
+
+<div class="campo">
+
+  <label for="apoderado">
+    Apoderado
+  </label>
+
+  <select
+    id="apoderado"
+    formControlName="apoderadoId"
+  >
+
+    <option [ngValue]="null">
+      Sin apoderado
+    </option>
+
+    @for (
+      apoderado of apoderados();
+      track apoderado.id
+    ) {
+
+      <option [ngValue]="apoderado.id">
+
+        {{ apoderado.nombres }}
+        {{ apoderado.apellidos }}
+
+        @if (apoderado.telefono) {
+          - {{ apoderado.telefono }}
+        }
+
+      </option>
+
+    }
+
+  </select>
+
+
+  <a
+    routerLink="/apoderados/nuevo"
+    class="enlace-apoderado"
+  >
+    Registrar nuevo apoderado
+  </a>
+
+</div>
+
+
+      <div class="campo">
+
+        <label for="sexo">
+          Sexo *
+        </label>
+
+        <select
+          id="sexo"
+          formControlName="sexo"
+        >
+
+          <option value="">
+            Seleccione
+          </option>
+
+          <option value="MASCULINO">
+            Masculino
+          </option>
+
+          <option value="FEMENINO">
+            Femenino
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="telefono">
+          Teléfono
+        </label>
+
+        <input
+          id="telefono"
+          type="text"
+          formControlName="telefono"
+        >
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="fechaIngreso">
+          Fecha de ingreso *
+        </label>
+
+        <input
+          id="fechaIngreso"
+          type="date"
+          formControlName="fechaIngreso"
+        >
+
+      </div>
+
+      <div class="campo">
+
+        <label for="montoMensual">
+          Monto mensual *
+        </label>
+
+        <input
+          id="montoMensual"
+          type="number"
+          min="0.01"
+          step="0.01"
+          formControlName="montoMensual"
+          placeholder="120.00"
+        >
+
+        @if (
+          formulario.controls.montoMensual.touched &&
+          formulario.controls.montoMensual.invalid
+        ) {
+
+          <small>
+            Ingresa un monto mensual válido.
+          </small>
+
+        }
+
+      </div>
+
+      <div class="campo">
+
+        <label for="diaPago">
+          Día de pago *
+        </label>
+
+        <input
+          id="diaPago"
+          type="number"
+          min="1"
+          max="31"
+          formControlName="diaPago"
+          placeholder="Ejemplo: 20"
+        >
+
+        @if (
+          formulario.controls.diaPago.touched &&
+          formulario.controls.diaPago.invalid
+        ) {
+
+          <small>
+            Ingresa un día válido entre 1 y 31.
+          </small>
+
+        }
+
+      </div>
+
+      <div class="campo checkbox">
+
+        <input
+          id="estado"
+          type="checkbox"
+          formControlName="estado"
+        >
+
+        <label for="estado">
+          Estudiante activo
+        </label>
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="observaciones">
+          Observaciones
+        </label>
+
+        <textarea
+          id="observaciones"
+          rows="4"
+          formControlName="observaciones"
+        ></textarea>
+
+      </div>
+
+
+      <div class="acciones">
+
+        <a routerLink="/estudiantes">
+          Cancelar
+        </a>
+
+        <button
+          type="submit"
+          [disabled]="guardando()"
+        >
+
+          @if (guardando()) {
+
+            Guardando...
+
+          } @else {
+
+            Guardar cambios
+
+          }
+
+        </button>
+
+      </div>
+
+    </form>
+
+  }
+
+</div>

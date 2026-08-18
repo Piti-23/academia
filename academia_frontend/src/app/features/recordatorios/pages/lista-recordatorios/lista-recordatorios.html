@@ -1,0 +1,382 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      <h1>
+        Recordatorios
+      </h1>
+
+      <p>
+        Control de vencimientos y deudas.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando recordatorios...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  @if (
+    !cargando() &&
+    recordatorios();
+    as datos
+  ) {
+
+    <div class="resumen">
+
+      <div class="tarjeta-resumen">
+
+        <h2>
+          Vencen hoy
+        </h2>
+
+        <strong>
+          {{ datos.cantidadVencenHoy }}
+        </strong>
+
+        <span>
+          S/ {{ datos.totalVencenHoy }}
+        </span>
+
+      </div>
+
+
+      <div class="tarjeta-resumen">
+
+        <h2>
+          Próximos a vencer
+        </h2>
+
+        <strong>
+          {{ datos.cantidadProximas }}
+        </strong>
+
+        <span>
+          S/ {{ datos.totalProximas }}
+        </span>
+
+        <small>
+          Próximos {{ datos.diasAnticipacion }} días
+        </small>
+
+      </div>
+
+
+      <div class="tarjeta-resumen">
+
+        <h2>
+          Vencidos
+        </h2>
+
+        <strong>
+          {{ datos.cantidadVencidas }}
+        </strong>
+
+        <span>
+          S/ {{ datos.totalVencidas }}
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <section class="seccion">
+
+      <h2>
+        Vencen hoy
+      </h2>
+
+
+      @if (datos.vencenHoy.length === 0) {
+
+        <p>
+          No hay mensualidades que venzan hoy.
+        </p>
+
+      } @else {
+
+        <div class="lista">
+
+          @for (
+            mensualidad of datos.vencenHoy;
+            track mensualidad.id
+          ) {
+
+            <div class="tarjeta">
+
+              <h3>
+                {{ mensualidad.estudiante.nombres }}
+                {{ mensualidad.estudiante.apellidos }}
+              </h3>
+
+              <p>
+                <strong>Período:</strong>
+                {{ mensualidad.periodo }}
+              </p>
+
+              <p>
+                <strong>Monto:</strong>
+                S/ {{ mensualidad.monto }}
+              </p>
+
+              <p>
+                <strong>Vence:</strong>
+                {{ mensualidad.fechaVencimiento }}
+              </p>
+
+              <div class="acciones">
+
+                <a
+                  [routerLink]="[
+                    '/mensualidades/registrar-pago',
+                    mensualidad.id
+                  ]"
+                >
+                  Registrar pago
+                </a>
+
+                <a
+                  [routerLink]="[
+                    '/mensualidades/estudiante',
+                    mensualidad.estudiante.id
+                  ]"
+                >
+                  Ver historial
+                </a>
+
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+
+    <section class="seccion">
+
+      <h2>
+        Próximos a vencer
+      </h2>
+
+
+      @if (datos.proximas.length === 0) {
+
+        <p>
+          No hay mensualidades próximas a vencer.
+        </p>
+
+      } @else {
+
+        <div class="lista">
+
+          @for (
+            mensualidad of datos.proximas;
+            track mensualidad.id
+          ) {
+
+            <div class="tarjeta">
+
+              <h3>
+                {{ mensualidad.estudiante.nombres }}
+                {{ mensualidad.estudiante.apellidos }}
+              </h3>
+
+              <p>
+                <strong>Período:</strong>
+                {{ mensualidad.periodo }}
+              </p>
+
+              <p>
+                <strong>Monto:</strong>
+                S/ {{ mensualidad.monto }}
+              </p>
+
+              <p>
+                <strong>Vence:</strong>
+                {{ mensualidad.fechaVencimiento }}
+              </p>
+
+                <p class="aviso-proximo">
+
+                @if (
+                    diasRestantes(
+                    mensualidad.fechaVencimiento
+                    ) === 1
+                ) {
+
+                    Falta 1 día
+
+                } @else {
+
+                    Faltan
+                    {{
+                    diasRestantes(
+                        mensualidad.fechaVencimiento
+                    )
+                    }}
+                    días
+
+                }
+
+                </p>
+
+              <div class="acciones">
+
+                <a
+                  [routerLink]="[
+                    '/mensualidades/registrar-pago',
+                    mensualidad.id
+                  ]"
+                >
+                  Registrar pago
+                </a>
+
+                <a
+                  [routerLink]="[
+                    '/mensualidades/estudiante',
+                    mensualidad.estudiante.id
+                  ]"
+                >
+                  Ver historial
+                </a>
+
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+
+    <section class="seccion">
+
+      <h2>
+        Vencidos
+      </h2>
+
+
+      @if (datos.vencidas.length === 0) {
+
+        <p>
+          No existen mensualidades vencidas.
+        </p>
+
+      } @else {
+
+        <div class="lista">
+
+          @for (
+            mensualidad of datos.vencidas;
+            track mensualidad.id
+          ) {
+
+            <div class="tarjeta vencida">
+
+              <h3>
+                {{ mensualidad.estudiante.nombres }}
+                {{ mensualidad.estudiante.apellidos }}
+              </h3>
+
+              <p>
+                <strong>Período:</strong>
+                {{ mensualidad.periodo }}
+              </p>
+
+              <p>
+                <strong>Monto:</strong>
+                S/ {{ mensualidad.monto }}
+              </p>
+
+              <p>
+                <strong>Venció:</strong>
+                {{ mensualidad.fechaVencimiento }}
+              </p>
+
+                <p class="aviso-vencido">
+
+                @if (
+                    diasAtraso(
+                    mensualidad.fechaVencimiento
+                    ) === 1
+                ) {
+
+                    1 día de atraso
+
+                } @else {
+
+                    {{
+                    diasAtraso(
+                        mensualidad.fechaVencimiento
+                    )
+                    }}
+                    días de atraso
+
+                }
+
+                </p>
+
+              <div class="acciones">
+
+                <a
+                  [routerLink]="[
+                    '/mensualidades/registrar-pago',
+                    mensualidad.id
+                  ]"
+                >
+                  Registrar pago
+                </a>
+
+                <a
+                  [routerLink]="[
+                    '/mensualidades/estudiante',
+                    mensualidad.estudiante.id
+                  ]"
+                >
+                  Ver historial
+                </a>
+
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </section>
+
+  }
+
+</div>

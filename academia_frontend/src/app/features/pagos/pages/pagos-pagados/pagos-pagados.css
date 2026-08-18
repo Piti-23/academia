@@ -1,0 +1,206 @@
+.pagina {
+  padding: 30px;
+}
+
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.encabezado h1 {
+  margin: 0 0 8px 0;
+}
+
+.encabezado p {
+  margin: 0;
+}
+
+.encabezado a {
+  text-decoration: none;
+}
+
+
+/* =========================================
+   RESUMEN
+========================================= */
+
+.resumen {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(220px, 1fr)
+    );
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.resumen > div {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resumen strong {
+  font-size: 16px;
+}
+
+.resumen span {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+
+/* =========================================
+   LISTA DE PAGOS
+========================================= */
+
+.lista {
+  display: grid;
+  gap: 20px;
+}
+
+
+/* =========================================
+   TARJETA
+========================================= */
+
+.tarjeta {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.tarjeta-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+
+  margin-bottom: 20px;
+}
+
+.tarjeta h2 {
+  margin: 0 0 8px 0;
+}
+
+.tarjeta p {
+  margin: 10px 0;
+}
+
+
+/* =========================================
+   MONTO
+========================================= */
+
+.monto {
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   ESTADO
+========================================= */
+
+.estado {
+  display: inline-block;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  padding: 5px 10px;
+
+  border-radius: 5px;
+}
+
+.pagado {
+  color: green;
+  border: 1px solid green;
+}
+
+
+/* =========================================
+   ACCIONES
+========================================= */
+
+.acciones {
+  display: flex;
+  gap: 15px;
+
+  margin-top: 20px;
+}
+
+.acciones a {
+  text-decoration: none;
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+.error {
+  color: #b00020;
+
+  margin-bottom: 20px;
+}
+
+
+/* =========================================
+   SIN RESULTADOS
+========================================= */
+
+.sin-resultados {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+
+  padding: 30px;
+
+  text-align: center;
+}
+
+.sin-resultados h2 {
+  margin-top: 0;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+  .pagina {
+    padding: 20px;
+  }
+
+  .encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tarjeta-encabezado {
+    flex-direction: column;
+  }
+
+  .acciones {
+    flex-direction: column;
+  }
+
+}

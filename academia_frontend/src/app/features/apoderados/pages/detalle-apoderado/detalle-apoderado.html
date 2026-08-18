@@ -1,0 +1,164 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      @if (apoderado()) {
+
+        <h1>
+          {{ apoderado()!.nombres }}
+          {{ apoderado()!.apellidos }}
+        </h1>
+
+        <p>
+          Detalle del apoderado
+        </p>
+
+      }
+
+    </div>
+
+    <a routerLink="/apoderados">
+      Volver a apoderados
+    </a>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando información...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <p class="error">
+      {{ error() }}
+    </p>
+
+  }
+
+
+  @if (!cargando() && apoderado()) {
+
+    <div class="datos-apoderado">
+
+      <p>
+        <strong>DNI:</strong>
+        {{ apoderado()!.dni || 'No registrado' }}
+      </p>
+
+      <p>
+        <strong>Teléfono:</strong>
+        {{ apoderado()!.telefono || 'No registrado' }}
+      </p>
+
+      <p>
+        <strong>Correo:</strong>
+        {{ apoderado()!.correo || 'No registrado' }}
+      </p>
+
+      <a
+        [routerLink]="[
+          '/apoderados/editar',
+          apoderado()!.id
+        ]"
+      >
+        Editar apoderado
+      </a>
+
+    </div>
+
+
+    <div class="resumen">
+
+      <strong>
+        Alumnos a cargo:
+      </strong>
+
+      {{ alumnosACargo().length }}
+
+    </div>
+
+
+    @if (alumnosACargo().length === 0) {
+
+      <p>
+        Este apoderado todavía no tiene alumnos asociados.
+      </p>
+
+    } @else {
+
+      <div class="lista-alumnos">
+
+        @for (
+          estudiante of alumnosACargo();
+          track estudiante.id
+        ) {
+
+          <div class="alumno">
+
+            <div>
+
+              <h2>
+                {{ estudiante.nombres }}
+                {{ estudiante.apellidos }}
+              </h2>
+
+              <p>
+                <strong>DNI:</strong>
+                {{ estudiante.dni || 'No registrado' }}
+              </p>
+
+              <p>
+                <strong>Edad:</strong>
+                {{ calcularEdad(
+                    estudiante.fechaNacimiento
+                ) }}
+                años
+              </p>
+
+              <p>
+                <strong>Categoría:</strong>
+
+                @if (estudiante.categoria) {
+                  {{ estudiante.categoria.nombre }}
+                } @else {
+                  Sin categoría
+                }
+
+              </p>
+
+              <p>
+                <strong>Estado:</strong>
+                {{ estudiante.estado ? 'Activo' : 'Inactivo' }}
+              </p>
+
+            </div>
+
+
+            <a
+              [routerLink]="[
+                '/estudiantes/editar',
+                estudiante.id
+              ]"
+            >
+              Editar alumno
+            </a>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</div>

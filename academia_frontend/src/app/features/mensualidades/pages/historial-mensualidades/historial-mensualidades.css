@@ -1,0 +1,159 @@
+.pagina {
+  padding: 30px;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.datos-estudiante {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(180px, 1fr)
+    );
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.resumen-item {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resumen-item span {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.historial {
+  display: grid;
+  gap: 20px;
+}
+
+.mensualidad {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.mensualidad-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.mensualidad h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.estado {
+  font-weight: bold;
+}
+
+.pagado {
+  color: green;
+}
+
+.pendiente {
+  color: #b26a00;
+}
+
+.vencido {
+  color: #b00020;
+}
+
+.monto {
+  font-size: 22px;
+}
+
+.acciones {
+  margin-top: 20px;
+}
+
+.error {
+  color: #b00020;
+}
+
+.sin-resultados {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 25px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 20px;
+  padding-top: 16px;
+
+  border-top: 1px solid #eeeeee;
+}
+
+
+.acciones a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+
+  padding: 0 15px;
+
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+
+  text-decoration: none;
+  font-weight: 600;
+
+  background: #ffffff;
+
+  color: inherit;
+}
+
+
+.acciones a:hover {
+  box-shadow:
+    0 3px 10px
+    rgba(0, 0, 0, 0.08);
+}
+
+
+.boton-comprobante {
+  font-weight: 700;
+}
+
+
+@media (max-width: 600px) {
+
+  .acciones {
+    flex-direction: column;
+  }
+
+
+  .acciones a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+}

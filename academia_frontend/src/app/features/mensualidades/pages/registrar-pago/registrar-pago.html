@@ -1,0 +1,199 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      <h1>
+        Registrar pago
+      </h1>
+
+      <p>
+        Registra el pago de la mensualidad.
+      </p>
+
+    </div>
+
+
+    <a routerLink="/mensualidades">
+      Volver
+    </a>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando mensualidad...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  @if (
+    !cargando() &&
+    mensualidad();
+    as mensualidadActual
+  ) {
+
+    <div class="datos-mensualidad">
+
+      <h2>
+
+        {{ mensualidadActual.estudiante.nombres }}
+        {{ mensualidadActual.estudiante.apellidos }}
+
+      </h2>
+
+
+      <p>
+        <strong>Período:</strong>
+        {{ mensualidadActual.periodo }}
+      </p>
+
+
+      <p>
+        <strong>Monto:</strong>
+        S/ {{ mensualidadActual.monto }}
+      </p>
+
+
+      <p>
+        <strong>Vencimiento:</strong>
+        {{ mensualidadActual.fechaVencimiento }}
+      </p>
+
+
+      <p>
+        <strong>Estado actual:</strong>
+        {{ mensualidadActual.estado }}
+      </p>
+
+    </div>
+
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="guardar()"
+    >
+
+      <div class="campo">
+
+        <label for="fechaPago">
+          Fecha de pago *
+        </label>
+
+        <input
+        id="fechaPago"
+        type="date"
+        formControlName="fechaPago"
+        [max]="hoy"
+        >
+
+        @if (
+          formulario.controls.fechaPago.touched &&
+          formulario.controls.fechaPago.invalid
+        ) {
+
+          <small>
+            Ingresa la fecha del pago.
+          </small>
+
+        }
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="metodoPago">
+          Método de pago *
+        </label>
+
+        <select
+          id="metodoPago"
+          formControlName="metodoPago"
+        >
+
+          <option value="">
+            Seleccione
+          </option>
+
+          <option value="EFECTIVO">
+            Efectivo
+          </option>
+
+          <option value="YAPE">
+            Yape
+          </option>
+
+          <option value="PLIN">
+            Plin
+          </option>
+
+          <option value="TRANSFERENCIA">
+            Transferencia
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="campo">
+
+        <label for="observaciones">
+          Observaciones
+        </label>
+
+        <textarea
+          id="observaciones"
+          rows="4"
+          formControlName="observaciones"
+          placeholder="Observación opcional"
+        ></textarea>
+
+      </div>
+
+
+      <div class="acciones">
+
+        <a routerLink="/mensualidades">
+          Cancelar
+        </a>
+
+
+        <button
+          type="submit"
+          [disabled]="guardando()"
+        >
+
+          @if (guardando()) {
+
+            Registrando...
+
+          } @else {
+
+            Registrar pago
+
+          }
+
+        </button>
+
+      </div>
+
+    </form>
+
+  }
+
+</div>

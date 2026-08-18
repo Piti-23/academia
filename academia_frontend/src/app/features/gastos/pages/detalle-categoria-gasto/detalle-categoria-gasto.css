@@ -1,0 +1,90 @@
+.pagina {
+  padding: 30px;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.encabezado h1 {
+  margin: 0 0 8px;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(220px, 1fr)
+    );
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.resumen > div {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resumen span {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.lista {
+  display: grid;
+  gap: 20px;
+}
+
+.tarjeta {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.tarjeta-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.tarjeta h2 {
+  margin: 0 0 8px;
+}
+
+.categoria {
+  font-weight: bold;
+}
+
+.monto {
+  font-size: 22px;
+}
+
+.acciones {
+  margin-top: 20px;
+}
+
+.acciones a {
+  text-decoration: none;
+}
+
+.error {
+  color: #b00020;
+}
+
+.sin-resultados {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 30px;
+  text-align: center;
+}

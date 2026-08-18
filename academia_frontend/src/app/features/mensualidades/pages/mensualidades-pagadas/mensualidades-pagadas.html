@@ -1,0 +1,195 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      <h1>
+        Mensualidades cobradas
+      </h1>
+
+      <p>
+        Período:
+        <strong>
+          {{ periodo() }}
+        </strong>
+      </p>
+
+    </div>
+
+
+    <a routerLink="/mensualidades">
+      Volver al balance
+    </a>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando mensualidades cobradas...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  @if (!cargando()) {
+
+    <div class="resumen">
+
+      <div>
+
+        <strong>
+          Mensualidades cobradas
+        </strong>
+
+        <span>
+          {{ pagadas().length }}
+        </span>
+
+      </div>
+
+
+      <div>
+
+        <strong>
+          Total cobrado
+        </strong>
+
+        <span>
+          S/ {{ totalCobrado() }}
+        </span>
+
+      </div>
+
+    </div>
+
+
+    @if (pagadas().length === 0) {
+
+      <div class="sin-resultados">
+
+        <h2>
+          No hay mensualidades cobradas
+        </h2>
+
+        <p>
+          Todavía no existen pagos registrados
+          para este período.
+        </p>
+
+      </div>
+
+    } @else {
+
+      <div class="lista">
+
+        @for (
+          mensualidad of pagadas();
+          track mensualidad.id
+        ) {
+
+          <div class="tarjeta">
+
+            <div class="tarjeta-encabezado">
+
+              <div>
+
+                <h2>
+                  {{ mensualidad.estudiante.nombres }}
+                  {{ mensualidad.estudiante.apellidos }}
+                </h2>
+
+                <span class="estado pagado">
+                  PAGADO
+                </span>
+
+              </div>
+
+
+              <strong class="monto">
+                S/ {{ mensualidad.monto }}
+              </strong>
+
+            </div>
+
+
+            <p>
+              <strong>Período:</strong>
+              {{ mensualidad.periodo }}
+            </p>
+
+
+            <p>
+              <strong>Fecha de vencimiento:</strong>
+              {{ mensualidad.fechaVencimiento }}
+            </p>
+
+
+            <p>
+              <strong>Fecha de pago:</strong>
+              {{ mensualidad.fechaPago }}
+            </p>
+
+
+            <p>
+              <strong>Método:</strong>
+              {{ mensualidad.metodoPago || 'No registrado' }}
+            </p>
+
+
+            @if (mensualidad.observaciones) {
+
+              <p>
+                <strong>Observaciones:</strong>
+                {{ mensualidad.observaciones }}
+              </p>
+
+            }
+
+
+            <div class="acciones">
+
+              <a
+                [routerLink]="[
+                  '/mensualidades/comprobante',
+                  mensualidad.id
+                ]"
+                class="boton-comprobante"
+              >
+                Ver comprobante
+              </a>
+
+
+              <a
+                [routerLink]="[
+                  '/mensualidades/estudiante',
+                  mensualidad.estudiante.id
+                ]"
+              >
+                Ver historial
+              </a>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</div>

@@ -1,0 +1,357 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      @if (estudiante()) {
+
+        <h1>
+          {{ estudiante()!.nombres }}
+          {{ estudiante()!.apellidos }}
+        </h1>
+
+        <p>
+          Historial de mensualidades
+        </p>
+
+      }
+
+    </div>
+
+
+    <a routerLink="/mensualidades">
+      Volver a mensualidades
+    </a>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando historial...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  @if (
+    !cargando() &&
+    estudiante();
+    as estudianteActual
+  ) {
+
+    <div class="datos-estudiante">
+
+      <p>
+        <strong>Estado:</strong>
+
+        {{
+          estudianteActual.estado
+            ? 'Activo'
+            : 'Inactivo'
+        }}
+      </p>
+
+
+      <p>
+        <strong>Monto mensual actual:</strong>
+
+        @if (
+          estudianteActual.montoMensual != null
+        ) {
+
+          S/ {{ estudianteActual.montoMensual }}
+
+        } @else {
+
+          No configurado
+
+        }
+
+      </p>
+
+
+      <p>
+        <strong>Día de pago actual:</strong>
+
+        @if (
+          estudianteActual.diaPago != null
+        ) {
+
+          Día {{ estudianteActual.diaPago }}
+
+        } @else {
+
+          No configurado
+
+        }
+
+      </p>
+
+
+      @if (estudianteActual.categoria) {
+
+        <p>
+          <strong>Categoría:</strong>
+          {{ estudianteActual.categoria.nombre }}
+        </p>
+
+      }
+
+    </div>
+
+
+    <!-- =====================================================
+         RESUMEN
+    ====================================================== -->
+
+    <div class="resumen">
+
+      <div class="resumen-item">
+
+        <strong>
+          Pagadas
+        </strong>
+
+        <span>
+          {{ pagadas().length }}
+        </span>
+
+        <small>
+          S/ {{ totalPagado() }}
+        </small>
+
+      </div>
+
+
+      <div class="resumen-item">
+
+        <strong>
+          Pendientes
+        </strong>
+
+        <span>
+          {{ pendientes().length }}
+        </span>
+
+        <small>
+          S/ {{ totalPendiente() }}
+        </small>
+
+      </div>
+
+
+      <div class="resumen-item">
+
+        <strong>
+          Vencidas
+        </strong>
+
+        <span>
+          {{ vencidas().length }}
+        </span>
+
+        <small>
+          S/ {{ totalVencido() }}
+        </small>
+
+      </div>
+
+
+      <div class="resumen-item">
+
+        <strong>
+          Por cobrar
+        </strong>
+
+        <span>
+          S/ {{ porCobrar() }}
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         HISTORIAL
+    ====================================================== -->
+
+    <h2>
+      Historial
+    </h2>
+
+
+    @if (
+      mensualidades().length === 0
+    ) {
+
+      <div class="sin-resultados">
+
+        <p>
+          El estudiante todavía no tiene
+          mensualidades registradas.
+        </p>
+
+      </div>
+
+    } @else {
+
+      <div class="historial">
+
+        @for (
+          mensualidad of mensualidades();
+          track mensualidad.id
+        ) {
+
+          <div class="mensualidad">
+
+            <div class="mensualidad-encabezado">
+
+              <div>
+
+                <h3>
+                  {{ mensualidad.periodo }}
+                </h3>
+
+
+                <span
+                  class="estado"
+                  [class.pagado]="
+                    mensualidad.estado === 'PAGADO'
+                  "
+                  [class.pendiente]="
+                    mensualidad.estado === 'PENDIENTE'
+                  "
+                  [class.vencido]="
+                    mensualidad.estado === 'VENCIDO'
+                  "
+                >
+
+                  {{ mensualidad.estado }}
+
+                </span>
+
+              </div>
+
+
+              <strong class="monto">
+                S/ {{ mensualidad.monto }}
+              </strong>
+
+            </div>
+
+
+            <p>
+              <strong>Vencimiento:</strong>
+              {{ mensualidad.fechaVencimiento }}
+            </p>
+
+
+            @if (
+              mensualidad.estado === 'PAGADO'
+            ) {
+
+              <p>
+                <strong>Fecha de pago:</strong>
+                {{ mensualidad.fechaPago }}
+              </p>
+
+
+              <p>
+                <strong>Método:</strong>
+                {{
+                  mensualidad.metodoPago ||
+                  'No registrado'
+                }}
+              </p>
+
+            } @else {
+
+              <p>
+                <strong>Fecha de pago:</strong>
+                Pendiente
+              </p>
+
+            }
+
+
+            @if (mensualidad.observaciones) {
+
+              <p>
+                <strong>Observaciones:</strong>
+                {{ mensualidad.observaciones }}
+              </p>
+
+            }
+
+
+            <!-- =================================================
+                 ACCIONES
+            ================================================== -->
+
+            <div class="acciones">
+
+
+              <!-- PAGADO -->
+
+              @if (
+                mensualidad.estado === 'PAGADO'
+              ) {
+
+                <a
+                  [routerLink]="[
+                    '/mensualidades/comprobante',
+                    mensualidad.id
+                  ]"
+                  class="boton-comprobante"
+                >
+                  Ver comprobante
+                </a>
+
+              }
+
+
+              <!-- PENDIENTE / VENCIDO -->
+
+              @if (
+                mensualidad.estado === 'PENDIENTE' ||
+                mensualidad.estado === 'VENCIDO'
+              ) {
+
+                <a
+                  [routerLink]="[
+                    '/mensualidades/registrar-pago',
+                    mensualidad.id
+                  ]"
+                  class="boton-pago"
+                >
+                  Registrar pago
+                </a>
+
+              }
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</div>

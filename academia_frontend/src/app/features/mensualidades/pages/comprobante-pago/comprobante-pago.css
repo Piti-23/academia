@@ -1,0 +1,619 @@
+.tipo-comprobante {
+  display: inline-block;
+
+  margin-top: 12px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+.comprobante-header h1 {
+  margin: 0 0 4px;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  letter-spacing: 0.5px;
+}
+
+.comprobante-header p {
+  margin: 0;
+
+  font-size: 14px;
+
+  color: #666666;
+}
+
+:host {
+  display: block;
+}
+
+.pagina {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+
+/* =========================================
+   ACCIONES
+========================================= */
+
+.acciones-superiores {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.acciones-superiores a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.acciones-superiores button {
+  padding: 10px 16px;
+
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  font: inherit;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   COMPROBANTE
+========================================= */
+
+.comprobante {
+  background: #ffffff;
+
+  border: 1px solid #dddddd;
+  border-radius: 14px;
+
+  padding: 35px;
+
+  box-shadow:
+    0 8px 30px
+    rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================
+   CABECERA
+========================================= */
+
+.comprobante-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 25px;
+}
+
+.comprobante-header h1 {
+  margin: 0 0 6px;
+
+  font-size: 28px;
+}
+
+.comprobante-header p {
+  margin: 0;
+}
+
+.numero-comprobante {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.numero-comprobante span {
+  font-size: 13px;
+}
+
+.numero-comprobante strong {
+  font-size: 22px;
+}
+
+
+/* =========================================
+   SEPARADOR
+========================================= */
+
+.separador {
+  height: 1px;
+
+  background: #dddddd;
+
+  margin: 25px 0;
+}
+
+
+/* =========================================
+   DATOS GENERALES
+========================================= */
+
+.datos-generales {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(200px, 1fr)
+    );
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.datos-generales > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.label {
+  font-size: 13px;
+}
+
+
+/* =========================================
+   BLOQUES
+========================================= */
+
+.bloque {
+  margin-bottom: 30px;
+}
+
+.bloque h2 {
+  margin: 0 0 15px;
+
+  font-size: 18px;
+}
+
+
+/* =========================================
+   FILAS
+========================================= */
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 10px 0;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.fila span {
+  color: #555555;
+}
+
+.fila strong {
+  text-align: right;
+}
+
+
+/* =========================================
+   MONTO
+========================================= */
+
+.monto-principal {
+  margin-top: 8px;
+
+  padding-top: 18px;
+
+  border-bottom: none;
+}
+
+.monto-principal strong {
+  font-size: 26px;
+}
+
+
+/* =========================================
+   ESTADO
+========================================= */
+
+.estado-pagado {
+  display: inline-block;
+}
+
+
+/* =========================================
+   OBSERVACIONES
+========================================= */
+
+.observaciones {
+  margin: 0;
+
+  padding: 15px;
+
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+}
+
+
+/* =========================================
+   PIE
+========================================= */
+
+.pie {
+  margin-top: 35px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #dddddd;
+
+  text-align: center;
+}
+
+.pie p {
+  margin: 0 0 6px;
+
+  font-weight: 700;
+}
+
+.pie small {
+  color: #666666;
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+.error {
+  padding: 15px;
+
+  border-radius: 8px;
+
+  color: #b00020;
+}
+
+
+/* =========================================
+   IMPRESIÓN
+========================================= */
+
+@media print {
+
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    width: 100% !important;
+    height: auto !important;
+
+    background: #ffffff !important;
+  }
+
+
+  .no-imprimir {
+    display: none !important;
+  }
+
+
+  :host {
+    display: block !important;
+
+    width: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+
+  .pagina {
+    width: 100% !important;
+
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+
+  .comprobante {
+    width: 100% !important;
+
+    max-width: none !important;
+
+    min-height: 0 !important;
+
+    margin: 0 !important;
+
+    padding: 10mm !important;
+
+    border: none !important;
+
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    box-sizing: border-box !important;
+
+    page-break-before: avoid !important;
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+
+    break-before: avoid-page !important;
+    break-after: avoid-page !important;
+    break-inside: avoid-page !important;
+  }
+
+
+  .comprobante-header,
+  .datos-generales,
+  .bloque,
+  .fila,
+  .pie {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+
+  .pie {
+    margin-top: 20px !important;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .pagina {
+    padding: 20px;
+  }
+
+  .comprobante {
+    padding: 22px;
+  }
+
+  .comprobante-header {
+    flex-direction: column;
+  }
+
+  .numero-comprobante {
+    align-items: flex-start;
+  }
+
+  .fila {
+    flex-direction: column;
+
+    gap: 5px;
+  }
+
+  .fila strong {
+    text-align: left;
+  }
+
+}
+
+.acciones-comprobante {
+  display: flex;
+  gap: 10px;
+}
+
+.acciones-comprobante button {
+  padding: 10px 16px;
+
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  font: inherit;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.acciones-comprobante button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   CABECERA DEL COMPROBANTE
+========================================= */
+
+.comprobante-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  gap: 30px;
+}
+
+
+/* =========================================
+   IDENTIDAD DE LA ACADEMIA
+========================================= */
+
+.identidad-academia {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  flex: 1;
+}
+
+
+/* =========================================
+   CONTENEDOR DEL LOGO
+========================================= */
+
+.contenedor-logo {
+  width: 95px;
+
+  height: 95px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo-academia {
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: contain;
+}
+
+
+/* =========================================
+   DATOS DE CYC HOOPS
+========================================= */
+
+.datos-academia {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+}
+
+
+.datos-academia h1 {
+  margin: 0 0 4px;
+
+  font-size: 30px;
+
+  font-weight: 800;
+
+  line-height: 1.1;
+
+  letter-spacing: 0.5px;
+}
+
+
+.datos-academia p {
+  margin: 0;
+
+  font-size: 14px;
+
+  color: #666666;
+}
+
+
+/* =========================================
+   TEXTO COMPROBANTE
+========================================= */
+
+.tipo-comprobante {
+  display: inline-block;
+
+  margin-top: 10px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================
+   NÚMERO DE COMPROBANTE
+========================================= */
+
+.numero-comprobante {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  white-space: nowrap;
+}
+
+
+.numero-comprobante span {
+  font-size: 13px;
+
+  color: #666666;
+}
+
+
+.numero-comprobante strong {
+  margin-top: 4px;
+
+  font-size: 22px;
+
+  font-weight: 800;
+}
+
+@media (max-width: 650px) {
+
+  .comprobante-header {
+    flex-direction: column;
+
+    gap: 20px;
+  }
+
+
+  .identidad-academia {
+    width: 100%;
+
+    align-items: flex-start;
+  }
+
+
+  .contenedor-logo {
+    width: 72px;
+
+    height: 72px;
+  }
+
+
+  .datos-academia h1 {
+    font-size: 24px;
+  }
+
+
+  .numero-comprobante {
+    align-items: flex-start;
+  }
+
+}

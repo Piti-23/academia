@@ -1,0 +1,111 @@
+<div class="pagina">
+
+  <div class="encabezado">
+
+    <div>
+
+      <h1>Pagos</h1>
+
+      <p>
+        Resumen general de mensualidades,
+        sin importar el período.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  @if (cargando()) {
+
+    <p>
+      Cargando información...
+    </p>
+
+  }
+
+
+  @if (error()) {
+
+    <div class="error">
+      {{ error() }}
+    </div>
+
+  }
+
+
+  @if (!cargando()) {
+
+    <div class="resumen">
+
+      <div class="tarjeta">
+
+        <h2>
+          Pendientes
+        </h2>
+
+        <div class="cantidad">
+          {{ pendientes().length }}
+        </div>
+
+        <p>
+          S/ {{ totalPendiente() }}
+        </p>
+
+        <a
+          routerLink="/pagos/pendientes"
+        >
+          Ver detalle
+        </a>
+
+      </div>
+
+
+      <div class="tarjeta">
+
+        <h2>
+          Vencidos
+        </h2>
+
+        <div class="cantidad">
+          {{ vencidos().length }}
+        </div>
+
+        <p>
+          S/ {{ totalVencido() }}
+        </p>
+
+        <a routerLink="/pagos/vencidos">
+          Ver detalle
+        </a>
+
+      </div>
+
+
+      <div class="tarjeta">
+
+        <h2>
+          Pagados
+        </h2>
+
+        <div class="cantidad">
+          {{ pagados().length }}
+        </div>
+
+        <p>
+          S/ {{ totalPagado() }}
+        </p>
+
+        <a
+          routerLink="/pagos/pagados"
+        >
+          Ver detalle
+        </a>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
